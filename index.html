@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>VidaPro - Casa</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:#eef7ff;
+  text-align:center;
+}
+
+#casa{
+  width:700px;
+  margin:auto;
+  border:4px solid #333;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+}
+
+#andarCima, #andarBaixo{
+  display:flex;
+  justify-content:space-around;
+  margin:15px 0;
+}
+
+.comodo{
+  width:180px;
+  height:120px;
+  border:3px solid #555;
+  border-radius:10px;
+  padding:5px;
+  background:#f8f8f8;
+}
+
+.personagem{
+  font-size:22px;
+  margin-top:10px;
+}
+
+#status{
+  margin:15px;
+  font-weight:bold;
+  color:#0066cc;
+  min-height:40px;
+}
+
+#fralda{
+  font-size:25px;
+  margin:10px;
+}
+
+button{
+  padding:10px;
+  margin:4px;
+  cursor:pointer;
+}
+
+input{
+  padding:10px;
+}
+
+#localAtual{
+  font-size:20px;
+  margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👶 VidaPro - Sistema de Casa</h1>
+
+<div id="status"></div>
+
+<div id="localAtual">
+📍 Local Atual: Quarto do Bebê
+</div>
+
+<div id="fralda">
+⬜😐 Fralda Limpa
+</div>
+
+<div id="casa">
+
+<h2>⬆️ Andar de Cima</h2>
+
+<div id="andarCima">
+
+<div class="comodo">
+<h3>🛏️ Quarto</h3>
+<div class="personagem">👶</div>
+</div>
+
+<div class="comodo">
+<h3>🪜 Escada</h3>
+<div class="personagem" id="miguelEscada">🧑 Miguel</div>
+</div>
+
+<div class="comodo">
+<h3>🚿 Banheiro</h3>
+<div class="personagem">🧻</div>
+</div>
+
+</div>
+
+<h2>⬇️ Andar de Baixo</h2>
+
+<div id="andarBaixo">
+
+<div class="comodo">
+<h3>🛋️ Sala</h3>
+<div class="personagem">📺</div>
+</div>
+
+<div class="comodo">
+<h3>🍼 Cozinha</h3>
+<div class="personagem">👩 Bianca</div>
+</div>
+
+<div class="comodo">
+<h3>🚪 Entrada</h3>
+<div class="personagem">🚗</div>
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<button onclick="irComodo('Quarto do Bebê')">🛏️ Ir pro Quarto</button>
+<button onclick="irComodo('Escada')">🪜 Ir pra Escada</button>
+<button onclick="irComodo('Banheiro')">🚿 Ir pro Banheiro</button>
+<button onclick="irComodo('Sala')">🛋️ Ir pra Sala</button>
+<button onclick="irComodo('Cozinha')">🍼 Ir pra Cozinha</button>
+
+<hr>
+
+<button onclick="darMamadeira()">Dar Mamadeira</button>
+
+<br><br>
+
+<input id="acao" placeholder="Digite pipi ou toto">
+<button onclick="fazerAcao()">Fazer</button>
+
+<hr>
+
+<h3>🛠️ Modo Editor</h3>
+
+<button onclick="toggleEditor()">Editor</button>
+<button onclick="forcarXixi()">Forçar Xixi</button>
+<button onclick="forcarCoco()">Forçar Cocô</button>
+<button onclick="dupXixi()">+Xixi</button>
+<button onclick="dupCoco()">+Cocô</button>
+
+<script>
+
+let localAtual = "Quarto do Bebê";
+
+let podeFazerNecessidade = false;
+let mamando = false;
+let modoEditor = false;
+
+let xixiCount = 1;
+let cocoCount = 1;
+
+// LOCAL
+function irComodo(nome){
+  localAtual = nome;
+
+  document.getElementById("localAtual").innerText =
+    "📍 Local Atual: " + nome;
+
+  document.getElementById("status").innerText =
+    `👶 Você foi para: ${nome}`;
+}
+
+// FRALDA
+function atualizarFralda(tipo){
+
+  let el = document.getElementById("fralda");
+
+  if(tipo==="limpa"){
+    el.innerText = "⬜😐 Fralda Limpa";
+  }
+
+  if(tipo==="xixi"){
+    el.innerText = "🟨💦😭 Fralda Cheia";
+  }
+
+  if(tipo==="coco"){
+    el.innerText = "🟫💩😡 Fralda Suja";
+  }
+}
+
+// EDITOR
+function toggleEditor(){
+  modoEditor=!modoEditor;
+
+  document.getElementById("status").innerText =
+  modoEditor ?
+  "🛠️ Bianca: Modo editor ativado!" :
+  "❌ Bianca: Modo editor desativado!";
+}
+
+// MAMADEIRA
+function darMamadeira(){
+
+  if(mamando) return;
+
+  mamando = true;
+
+  document.getElementById("status").innerText =
+    "👩 Bianca: Vem tomar mamadeira 🍼";
+
+  let tempo = 30;
+
+  let intervalo = setInterval(()=>{
+
+    tempo--;
+
+    document.getElementById("status").innerText =
+      `🍼 Mamando... ${tempo}s`;
+
+    if(tempo<=0){
+
+      clearInterval(intervalo);
+
+      mamando=false;
+      podeFazerNecessidade=true;
+
+      document.getElementById("status").innerText =
+        "👩 Bianca: Agora pode fazer necessidade 😅";
+    }
+
+  },1000);
+}
+
+// INPUT
+function fazerAcao(){
+
+  let valor =
+  document.getElementById("acao").value.toLowerCase();
+
+  if(!modoEditor && !podeFazerNecessidade){
+
+    document.getElementById("status").innerText =
+      "⚠️ Bianca: Tome mamadeira primeiro!";
+    return;
+  }
+
+  if(valor==="pipi"){
+
+    document.getElementById("status").innerText =
+      "👩 Bianca: Quer fazer xixi?";
+
+    fazerXixi();
+  }
+
+  if(valor==="toto"){
+
+    document.getElementById("status").innerText =
+      "👩 Bianca: Vai fazer cocô?";
+
+    fazerCoco();
+  }
+}
+
+// EDITOR
+function forcarXixi(){
+  if(!modoEditor)return;
+  fazerXixi();
+}
+
+function forcarCoco(){
+  if(!modoEditor)return;
+  fazerCoco();
+}
+
+function dupXixi(){
+  if(!modoEditor)return;
+
+  xixiCount++;
+
+  document.getElementById("status").innerText =
+    `💧 Xixi aumentado pra ${xixiCount}x`;
+}
+
+function dupCoco(){
+  if(!modoEditor)return;
+
+  cocoCount++;
+
+  document.getElementById("status").innerText =
+    `💩 Cocô aumentado pra ${cocoCount}x`;
+}
+
+// XIXI
+function fazerXixi(){
+
+  podeFazerNecessidade=false;
+
+  let tempo = 10*xixiCount;
+
+  let intervalo = setInterval(()=>{
+
+    tempo--;
+
+    document.getElementById("status").innerText =
+      `💧 Fazendo xixi (${xixiCount}x)... ${tempo}s`;
+
+    if(tempo<=0){
+
+      clearInterval(intervalo);
+
+      atualizarFralda("xixi");
+
+      document.getElementById("status").innerText =
+        "😖 Bianca: Ihh fez xixi!";
+
+      xixiCount=1;
+
+      trocarFralda("xixi");
+    }
+
+  },1000);
+}
+
+// COCO
+function fazerCoco(){
+
+  podeFazerNecessidade=false;
+
+  let tempo = 10*cocoCount;
+
+  let intervalo = setInterval(()=>{
+
+    tempo--;
+
+    document.getElementById("status").innerText =
+      `💩 Fazendo cocô (${cocoCount}x)... ${tempo}s`;
+
+    if(tempo<=0){
+
+      clearInterval(intervalo);
+
+      atualizarFralda("coco");
+
+      cocoCount=1;
+
+      if(Math.random()<0.2){
+        eventoMiguel();
+      }else{
+        document.getElementById("status").innerText =
+          "😡 Bianca: Nossa...";
+        trocarFralda("coco");
+      }
+    }
+
+  },1000);
+}
+
+// EVENTO MIGUEL
+function eventoMiguel(){
+
+  irComodo("Escada");
+
+  let falas = [
+
+    "🧑 Miguel: Oq tu vai fazer Bianca?",
+
+    "👩 Bianca: Vou trocar ele.",
+
+    "🧑 Miguel: 🤢 credo",
+
+    "👩 Bianca: Sai pra lá pq tá fedendo!"
+  ];
+
+  let i=0;
+
+  let intervalo = setInterval(()=>{
+
+    document.getElementById("status").innerText =
+      falas[i];
+
+    i++;
+
+    if(i>=falas.length){
+
+      clearInterval(intervalo);
+
+      trocarFralda("coco");
+    }
+
+  },2500);
+}
+
+// TROCA
+function trocarFralda(tipo){
+
+  irComodo("Banheiro");
+
+  let etapas = [
+
+    tipo==="xixi" ?
+    "🟡 Tirando fralda molhada..." :
+    "🟤 Tirando fralda suja...",
+
+    "🧻 Limpando...",
+
+    "🌫️ Passando talco...",
+
+    "🧴 Passando pomada...",
+
+    "🧷 Colocando nova fralda..."
+  ];
+
+  let i=0;
+
+  let intervalo = setInterval(()=>{
+
+    document.getElementById("status").innerText =
+      etapas[i];
+
+    i++;
+
+    if(i>=etapas.length){
+
+      clearInterval(intervalo);
+
+      escolherFralda();
+    }
+
+  },2000);
+}
+
+// ROLETA
+function escolherFralda(){
+
+  let fraldas = [
+
+    "Huggies 🟩",
+    "Pampers 🟨",
+    "Turma da Mônica 🟦",
+    "Personal 🟪",
+    "Piquitunho 🟫",
+    "Padrão ⬜"
+  ];
+
+  let escolhida =
+    fraldas[Math.floor(Math.random()*fraldas.length)];
+
+  document.getElementById("status").innerText =
+    `🎰 Fralda escolhida: ${escolhida}`;
+
+  setTimeout(()=>{
+
+    atualizarFralda("limpa");
+
+    irComodo("Quarto do Bebê");
+
+    document.getElementById("status").innerText =
+      "😊 Bianca: Prontinho!";
+
+  },2500);
+}
+
+</script>
+
+</body>
+</html>
